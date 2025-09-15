@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Triết Học – Template</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@400;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    /* =========================
+       Thiết lập biến màu & ảnh
+       ========================= */
+    :root{
+      /* Màu chủ đạo */
+      --red-deep: #7a0e0e;        /* đỏ đô trầm */
+      --red-crimson: #8b0000;     /* đỏ đô */
+      --gold: #d4af37;            /* vàng đồng */
+      --gold-soft: #f1d27a;       /* vàng nhạt hơn cho text */
+      --ink: #111113;             /* đen than */
+      --ash: #1c1c1f;             /* xám than */
+      --paper: #f5f3e6;           /* trắng ngà */
+      --jade: #0f4d4a;            /* xanh ngọc đậm */
+
+      /* Ảnh – thay bằng ảnh của bạn trong thư mục assets/  */
+      --hero-image-left: url('assets/p_city.jpg'); /* thành phố ô nhiễm */
+      --hero-image-right: url('assets/g_city.jpg');   /* thành phố xanh */
+      --pattern-image: url('assets/pattern_trong_dong_border.png'); /* ảnh dài ngang có thể lặp */
+      --quote-image: url('assets/pagoda_bg.jpg');
+      --gallery-pattern: url('assets/pattern_overlay.png');
+
+    }
+
+    /* Reset nhỏ gọn */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:#e9e7df; background:var(--ink);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      line-height:1.6;
+    }
+    img{max-width:100%; display:block}
+    a{color:inherit; text-decoration:none}
+
+    /* =========================
+       Header / Nav
+       ========================= */
+    .site-header{
+      position:sticky; top:0; z-index:40;
+      backdrop-filter: blur(8px);
+      background: linear-gradient( to bottom, rgba(17,17,19,.9), rgba(17,17,19,.4) );
+      border-bottom: 1px solid rgba(212,175,55,.25);
+    }
+    .container{width:min(1200px, 92%); margin-inline:auto}
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:800;
+      letter-spacing:.5px;
+    }
+    .brand__emblem{
+      width:36px; aspect-ratio:1; border-radius:999px;
+      background: conic-gradient(from 0deg, var(--gold), #b8891f, var(--gold));
+      border:1px solid rgba(255,255,255,.2);
+      box-shadow: 0 0 0 2px rgba(212,175,55,.15) inset;
+      position:relative; overflow:hidden;
+    }
+    .brand__emblem::after{
+      content:"";
+      position:absolute; inset:3px;
+      background: var(--pattern-image) center/cover no-repeat; opacity:.25;
+      filter: contrast(120%);
+    }
+    .brand__text{ font-family: "Noto Serif Display", serif; font-size:18px }
+
+    .nav__menu{ display:flex; gap:18px; align-items:center; }
+    .nav__link{
+      padding:8px 12px; border-radius:999px; font-weight:600;
+      border:1px solid transparent; transition:.25s ease;
+    }
+    .nav__link:hover{
+      border-color: rgba(212,175,55,.45);
+      box-shadow: 0 0 0 2px rgba(212,175,55,.12) inset;
+      color: var(--gold);
+    }
+
+    /* =========================
+       Hero
+       ========================= */
+    .hero{
+      position:relative;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      border-bottom:1px solid rgba(212,175,55,.18);
+    }
+
+    .hero::before,
+    .hero::after{
+      content:"";
+      position:absolute;
+      top:0;bottom:0;
+      width:50%;
+      background-size:cover;
+      background-position:center;
+      background-repeat:no-repeat;
+      z-index:0;
+    }
+    .hero::before{
+      left:0;
+      background-image: var(--hero-image-left);
+    }
+    .hero::after{
+      right:0;
+      background-image: var(--hero-image-right);
+    }
+
+    /* Overlay tối phủ cả màn hình */
+    .hero::after,
+    .hero::before{
+      filter: brightness(40%);
+    }
+
+    /* Gradient ở giữa để làm mềm ranh giới */
+    .hero .overlay{
+      position:absolute;
+      top:0;bottom:0;left:0;right:0;
+      background:linear-gradient(90deg, rgba(17,17,19,0.9) 0%, rgba(17,17,19,0) 50%, rgba(17,17,19,0.9) 100%);
+      z-index:1;
+      pointer-events:none;
+    }
+
+    .hero__inner{
+      max-width:800px;
+      padding:40px;
+      position:relative;
+      z-index:2;
+      text-align:center;
+      color:#fff;
+      text-shadow:0 2px 6px rgba(0,0,0,0.8);
+    }
+
+    .title{font-family:"Noto Serif Display",serif;font-size:clamp(30px,5vw,54px);margin:.5rem auto}
+    .title__highlight{color:var(--gold)}
+    .subtitle{color:#e9e7dfcc;max-width:60ch;margin:16px auto 0}
+
+    /* Hiệu ứng gạch chân ánh kim */
+    .gold-underline{
+      position:relative; display:inline-block;
+    }
+    .gold-underline::after{
+      content:""; position:absolute; left:0; right:0; bottom:-8px; height:2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      filter: drop-shadow(0 0 6px rgba(241,210,122,.6));
+      transform: scaleX(0); transform-origin: left;
+      animation: underline 1.2s .6s ease forwards;
+    }
+    @keyframes underline{ to{ transform: scaleX(1) } }
+
+    /* =========================
+       Dải hoạ tiết (border)
+       ========================= */
+    .pattern-strip{
+      height: 20px; background: var(--pattern-image) center/auto 100% repeat-x; opacity:.8;
+      border-top: 1px solid rgba(212,175,55,.25);
+      border-bottom: 1px solid rgba(212,175,55,.25);
+    }
+
+    /* =========================
+       Panels
+       ========================= */
+    .section{ padding: clamp(36px, 6vw, 72px) 0; background:
+      radial-gradient(1000px 400px at 10% 0%, rgba(122,14,14,.2), transparent 60%),
+      radial-gradient(1000px 400px at 90% 0%, rgba(15,77,74,.12), transparent 60%),
+      linear-gradient(#0d0d0f, #151516)
+    }
+    .section__head{ display:flex; align-items:end; justify-content:space-between; gap:16px; margin-bottom:24px }
+    .section__title{ font-family: "Noto Serif Display", serif; font-size: clamp(22px, 3.8vw, 34px); color: var(--gold) }
+    .section__desc{ color:#cfcbb6 }
+
+    .grid{
+      display:grid; gap:18px; grid-template-columns: repeat(12, 1fr);
+    }
+    .card{
+      grid-column: span 12;
+      background: linear-gradient(180deg, rgba(212,175,55,.06), rgba(212,175,55,.02));
+      border:1px solid rgba(212,175,55,.18);
+      border-radius:20px; overflow:hidden; display:grid; grid-template-columns: 1.1fr 1.7fr;
+      min-height:220px; isolation:isolate;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .card:hover{ transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,.35); border-color: rgba(241,210,122,.35) }
+    .card__media{ position:relative; min-height:220px; background:#000 }
+    .card__media > img{ width:100%; height:100%; object-fit:cover; filter: contrast(1.05) saturate(1.05) }
+    .card__media::after{
+      content:""; position:absolute; inset:0; background:
+        linear-gradient( to right, rgba(0,0,0,.6), transparent 40% );
+      mix-blend-mode: multiply;
+    }
+    .card__body{ padding:18px 18px 20px 18px; display:flex; flex-direction:column; justify-content:center; gap:8px }
+    .card__kicker{ font-size:12px; letter-spacing:.18em; text-transform:uppercase; color: var(--gold-soft); font-weight:800 }
+    .card__title{ font-family: "Noto Serif Display", serif; font-size:22px; margin:4px 0 }
+    .card__text{ color:#dcd9c9; opacity:.92 }
+
+    /* Responsive lưới */
+    @media (min-width: 740px){
+      .card{ grid-column: span 6 }
+    }
+    @media (min-width: 1080px){
+      .card{ grid-column: span 4; grid-template-columns: 1fr; }
+      .card__media{ min-height:180px }
+    }
+
+    /* =========================
+       Quote strip (parallax nhẹ)
+       ========================= */
+    .quote{
+      position:relative; text-align:center; padding: 84px 0;
+      background:
+        linear-gradient(to bottom, rgba(0,0,0,.7), rgba(0,0,0,.82)),
+        var(--quote-image) center/cover no-repeat fixed;
+      border-block: 1px solid rgba(212,175,55,.18);
+    }
+    .quote__text{ font-family: "Noto Serif Display", serif; font-size: clamp(20px, 3vw, 28px); max-width: 60ch; margin:0 auto; color:#f2e9cc }
+    .quote__who{ color: var(--gold-soft); margin-top: 10px; letter-spacing:.04em }
+
+    /* =========================
+       Gallery
+       ========================= */
+    .gallery{ padding: clamp(36px, 6vw, 72px) 0 }
+    .masonry{ column-count: 1; column-gap: 16px }
+    @media (min-width: 740px){ .masonry{ column-count: 2 } }
+    @media (min-width: 1080px){ .masonry{ column-count: 3 } }
+    .tile{ break-inside: avoid; margin: 0 0 16px 0; position:relative; border-radius:16px; overflow:hidden;
+      border:1px solid rgba(212,175,55,.18);
+      background:#0b0b0c;
+    }
+    .tile img{ width:100%; height:auto; display:block }
+    .tile__overlay{
+      position:absolute; inset:0; background: radial-gradient(600px 200px at 20% 10%, rgba(212,175,55,.22), transparent 60%), rgba(0,0,0,.18);
+      mix-blend-mode: multiply; opacity:0; transition:.3s ease;
+    }
+    .tile::after{
+      content:""; position:absolute; inset:0; background: var(--gallery-pattern) center/55% repeat; opacity:0; transition:.3s ease;
+    }
+    .tile:hover .tile__overlay{ opacity:1 }
+    .tile:hover::after{ opacity:.22 }
+
+    /* =========================
+       Footer
+       ========================= */
+    .site-footer{
+      background:
+        linear-gradient(180deg, #0b0b0c, #0a0a0a);
+      border-top: 1px solid rgba(212,175,55,.25);
+      color:#ddd7c0
+    }
+    .footer__inner{ padding: 28px 0 36px 0; display:grid; gap:18px }
+    .footer__pattern{ height:18px; background: var(--pattern-image) center/auto 100% repeat-x; opacity:.9 }
+    .muted{ color:#bfbba9; font-size:14px }
+
+    /* =========================
+       Utility
+       ========================= */
+    .pill{ display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px;
+      background:linear-gradient(180deg, rgba(212,175,55,.12), rgba(212,175,55,.06));
+      border:1px solid rgba(212,175,55,.28);
+      color: var(--gold-soft); font-weight:700; letter-spacing:.04em
+    }
+    .spacer{ height: 24px }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand__emblem" aria-hidden="true"></div>
+        <div class="brand__text">TRIẾT HỌC</div>
+      </div>
+      <nav class="nav__menu" aria-label="Chính">
+        <a class="nav__link" href="#home">Trang chủ</a>
+        <a class="nav__link" href="#dong-phuong">Triết học Phương Đông</a>
+        <a class="nav__link" href="#tay-phuong">Triết học Phương Tây</a>
+        <a class="nav__link" href="#thu-vien">Thư viện</a>
+        <a class="nav__link" href="#lien-he">Liên hệ</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="hero__inner">
+      <div class="kicker">Nguyên nhân và Kết quả trong cuộc sống hiện đại</div>
+      <h1 class="title">Hai mặt của <span class="title__highlight">Cuộc sống</span></h1>
+      <p class="subtitle">Một bên là khói bụi, ô nhiễm và hệ quả từ công nghiệp thiếu bền vững – một bên là màu xanh, năng lượng sạch và sự cân bằng với thiên nhiên.</p>
+    </div>
+  </section>
+
+  <!-- Panels: Đông / Tây / Ảnh -->
+  <section id="dong-phuong" class="section">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title">Dòng chảy tư tưởng</h2>
+        <p class="section__desc">Các trường phái, nhân vật & trích đoạn tiêu biểu. (Nội dung sẽ cập nhật sau)</p>
+      </div>
+
+      <div class="grid">
+        <!-- Card 1 -->
+        <article class="card">
+          <div class="card__media">
+            <img src="assets/card_confucius.jpg" alt="Hình minh họa Nho giáo"/>
+          </div>
+          <div class="card__body">
+            <div class="card__kicker">Phương Đông</div>
+            <h3 class="card__title">Nho – Lão – Phật</h3>
+            <p class="card__text">Hệ giá trị đạo đức, vô vi và giải thoát – các trục tư tưởng khuôn đúc văn minh Á Đông, ảnh hưởng sâu đậm tới Việt Nam.</p>
+          </div>
+        </article>
+        <!-- Card 2 -->
+        <article class="card">
+          <div class="card__media">
+            <img src="assets/card_plato.jpg" alt="Hình minh họa triết học Hy Lạp"/>
+          </div>
+          <div class="card__body">
+            <div class="card__kicker">Phương Tây</div>
+            <h3 class="card__title">Hy Lạp – Hiện đại</h3>
+            <p class="card__text">Từ Plato, Aristotle đến Kant, Nietzsche… hành trình truy cầu chân lý, đạo đức và ý nghĩa tồn tại trong thế giới hiện đại.</p>
+          </div>
+        </article>
+        <!-- Card 3 -->
+        <article class="card">
+          <div class="card__media">
+            <img src="assets/card_culture.jpg" alt="Trang trí hoa văn trống đồng"/>
+          </div>
+          <div class="card__body">
+            <div class="card__kicker">Mỹ thuật & ký ức</div>
+            <h3 class="card__title">Trống đồng & bản sắc</h3>
+            <p class="card__text">Họa tiết trống đồng như nhịp tim lịch sử – kết nối hình – ý – nghĩa giữa mỹ cảm Việt và tư duy triết học.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote strip -->
+  <section class="quote" aria-label="Trích dẫn">
+    <div class="container">
+      <p class="quote__text">“Triết học không chỉ là tri thức, mà còn là thái độ sống; không chỉ hỏi về chân lý, mà còn hỏi ta sống thế nào trong chân lý ấy.”</p>
+      <p class="quote__who">— Suy tưởng vô danh</p>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="thu-vien" class="gallery">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title">Thư viện hình ảnh</h2>
+        <p class="section__desc">Thay ảnh demo bằng tác phẩm của bạn trong thư mục <code>/assets</code>.</p>
+      </div>
+
+      <div class="masonry">
+        <figure class="tile"><img src="assets/g01.jpg" alt="Ảnh 1"><div class="tile__overlay" aria-hidden="true"></div></figure>
+        <figure class="tile"><img src="assets/g02.jpg" alt="Ảnh 2"><div class="tile__overlay" aria-hidden="true"></div></figure>
+        <figure class="tile"><img src="assets/g03.jpg" alt="Ảnh 3"><div class="tile__overlay" aria-hidden="true"></div></figure>
+        <figure class="tile"><img src="assets/g04.jpg" alt="Ảnh 4"><div class="tile__overlay" aria-hidden="true"></div></figure>
+        <figure class="tile"><img src="assets/g05.jpg" alt="Ảnh 5"><div class="tile__overlay" aria-hidden="true"></div></figure>
+        <figure class="tile"><img src="assets/g06.jpg" alt="Ảnh 6"><div class="tile__overlay" aria-hidden="true"></div></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="lien-he" class="site-footer">
+    <div class="footer__pattern" aria-hidden="true"></div>
+    <div class="container footer__inner">
+      <div>
+        <div class="brand" style="margin-bottom:6px">
+          <div class="brand__emblem" aria-hidden="true"></div>
+          <div class="brand__text">TRIẾT VIỆT</div>
+        </div>
+        <div class="muted">© 2025 — Một template tĩnh phục vụ trưng bày nội dung triết học và hình ảnh văn hóa Việt.</div>
+      </div>
+      <div class="muted">Liên hệ: <a href="#">contact@example.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>
